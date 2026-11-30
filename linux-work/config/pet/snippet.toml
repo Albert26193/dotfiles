@@ -40,3 +40,9 @@ docker system prune -a"""
   Output = ""
   Tag = ["python", "mise"]
   command = "mise use -g python@3.13 python@3.11"
+
+[[Snippets]]
+  Description = "pi update"
+  Output = ""
+  Tag = []
+  command = "pi update && pi update --extensions"
