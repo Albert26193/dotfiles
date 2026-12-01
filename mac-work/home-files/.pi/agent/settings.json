@@ -23,7 +23,7 @@
     "magpie/**"
   ],
   "packages": [
-    "npm:pi-clean-mode",
+    "npm:pi-tidy",
     "npm:@tifan/pi-inline-skills",
     "npm:@narumitw/pi-statusline",
     "npm:pi-subagents",
