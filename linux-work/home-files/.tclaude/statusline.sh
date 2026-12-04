@@ -12,6 +12,7 @@ fi
 blue='\033[38;2;0;153;255m'
 orange='\033[38;2;255;176;85m'
 green='\033[38;2;0;175;80m'
+bright_green='\033[38;2;70;220;108m'
 cyan='\033[38;2;86;182;194m'
 red='\033[38;2;255;85;85m'
 yellow='\033[38;2;230;200;0m'
@@ -150,11 +151,14 @@ fi
 [ "$pct_used" -lt 0 ] 2>/dev/null && pct_used=0
 [ "$pct_used" -gt 100 ] 2>/dev/null && pct_used=100
 
-effort="default"
-settings_path="$HOME/.claude/settings.json"
-if [ -f "$settings_path" ]; then
-  effort=$(jq -r '.effortLevel // "default"' "$settings_path" 2>/dev/null)
-fi
+effort=""
+for settings_path in "$HOME/.tclaude/settings.json" "$HOME/.tclaude/settings.local.json"; do
+  if [ -f "$settings_path" ]; then
+    effort=$(jq -r '.effortLevel // empty' "$settings_path" 2>/dev/null)
+    [ -n "$effort" ] && break
+  fi
+done
+[ -z "$effort" ] && effort="default"
 
 # ── LINE 1: Model │ Context % │ Directory (branch) │ Session │ Thinking ──
 pct_color=$(color_for_pct "$pct_used")
@@ -202,10 +206,12 @@ if [ -n "$session_duration" ]; then
 fi
 line1+="${sep}"
 case "$effort" in
-high) line1+="${magenta}● ${effort}${reset}" ;;
-medium) line1+="${dim}◑ ${effort}${reset}" ;;
-low) line1+="${dim}◔ ${effort}${reset}" ;;
-*) line1+="${dim}◑ ${effort}${reset}" ;;
+low) line1+="${bright_green}◔ ${effort}${reset}" ;;
+medium) line1+="${bright_green}◑ ${effort}${reset}" ;;
+high) line1+="${bright_green}● ${effort}${reset}" ;;
+xhigh) line1+="${bright_green}◉ ${effort}${reset}" ;;
+max) line1+="${bright_green}✦ ${effort}${reset}" ;;
+*) line1+="${bright_green}◑ ${effort}${reset}" ;;
 esac
 
 # ── OAuth token resolution ──────────────────────────────

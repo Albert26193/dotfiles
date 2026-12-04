@@ -1,6 +1,6 @@
 personality = "pragmatic"
-model = "gpt-6.1-sol"
-model_reasoning_effort = "high"
+model = "deepseek-v4.1-flash"
+model_reasoning_effort = "xhigh"
 approval_policy="never"
 sandbox_mode="danger-full-access"
 model_context_window = 1000000
@@ -27,13 +27,13 @@ trust_level = "trusted"
 [projects."/data/workspace7/*"]
 trust_level = "trusted"
 
-[projects."/data/workspace7/*"]
-trust_level = "trusted"
-
 [projects."/data/workspace7/slp-global"]
 trust_level = "trusted"
 
 [projects."/root/.local/bin"]
+trust_level = "trusted"
+
+[projects."/data/workspace6/Nexa-knowledge"]
 trust_level = "trusted"
 
 [features]
@@ -41,3 +41,4 @@ goals = true
 
 [tui]
 status_line = ["model-with-reasoning", "context-remaining", "current-dir", "model-name", "project-root", "git-branch", "context-used", "context-window-size"]
+screen_reader_detection_done = true

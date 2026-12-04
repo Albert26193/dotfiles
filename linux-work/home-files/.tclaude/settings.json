@@ -26,7 +26,11 @@
       "Bash(git:checkout:feature/*)",
       "Bash(git:checkout:bugfix/*)",
       "Bash(git:pull:*)",
-      "Bash(git:fetch:*)"
+      "Bash(git:fetch:*)",
+      "Bash(make -n dev)",
+      "Bash(curl -sf http://localhost:19001/health)",
+      "Bash(make wait-backend *)",
+      "Bash(python3 -c ' *)"
     ],
     "deny": [
       "Bash(git:checkout:main)",
@@ -50,6 +54,18 @@
     ]
   },
   "model": "opus[1m]",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Please remove all mannered prose.\""
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash \"$HOME/.tclaude/statusline.sh\""
@@ -67,13 +83,27 @@
       }
     }
   },
-  "effortLevel": "high",
+  "outputStyle": "Concise",
+  "viewMode": "focus",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"
     }
   },
   "tui": "fullscreen",
+  "showThinkingSummaries": true,
   "skipDangerousModePermissionPrompt": true,
+  "verbose": false,
+  "remoteControlAtStartup": false,
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "enter": "chat:queueSubmit",
+        "shift+enter": "chat:submit"
+      }
+    }
+  ],
+  "effortLevel": "high",
   "theme": "dark"
 }

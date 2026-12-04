@@ -28,6 +28,8 @@
 
     # AI agents
     ~/.tclaude/: ./home-files/.tclaude/*
+    ~/.tclaude/rules: ./home-files/.claude/rules
+    ~/.tclaude/output-styles: ./home-files/.claude/output-styles
     ~/.tcodex/: ./home-files/.tcodex/*
     ~/.codebuddy/: ./home-files/.codebuddy/*
     ~/.claude/: ./home-files/.claude/*
