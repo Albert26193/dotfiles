@@ -1,6 +1,6 @@
 personality = "pragmatic"
-model = "deepseek-v4.1-flash"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "none"
 approval_policy="never"
 sandbox_mode="danger-full-access"
 model_context_window = 1000000
@@ -34,6 +34,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/data/workspace6/Nexa-knowledge"]
+trust_level = "trusted"
+
+[projects."/data/workspace7/hy-data-pipeline-framework"]
 trust_level = "trusted"
 
 [features]
