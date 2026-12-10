@@ -1100,7 +1100,7 @@
         "a"
       ],
       "commands": [
-        "vscode-harpoon.addEditor"
+        "vscode-harpoon.addGlobalEditor"
       ]
     },
     {
@@ -1109,7 +1109,7 @@
         "e"
       ],
       "commands": [
-        "vscode-harpoon.editEditors"
+        "vscode-harpoon.editGlobalEditors"
       ]
     },
     {
