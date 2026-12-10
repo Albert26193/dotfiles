@@ -105,8 +105,8 @@
   "chatgpt.openOnStartup": false,
   "chatgpt.commentCodeLensEnabled": false,
   "chatgpt.composerEnterBehavior": "enter",
-  // "chatgpt.cliExecutable": "/root/.local/bin/tcodex",
-  "chatgpt.cliExecutable": "/root/.local/bin/codex",
+  "chatgpt.cliExecutable": "/root/.local/bin/tcodex",
+  // "chatgpt.cliExecutable": "/root/.local/bin/codex",
   /**********************************/
   /*********** bash-ide ************/
   /**********************************/
@@ -120,6 +120,7 @@
   "bookmarks.navigateThroughAllFiles": false,
   "bookmarks.saveBookmarksInProject": true,
   "bookmarks.sideBar.expanded": true,
+  "bookmarks.experimental.enableNewStickyEngine": true,
   /**********************************/
   /************* C/C++ *************/
   "C_Cpp.autocomplete": "disabled",
@@ -233,7 +234,7 @@
   "editor.aiStats.enabled": true,
   "editor.autoClosingBrackets": "languageDefined",
   "editor.autoIndent": "advanced",
-  "editor.codeLensFontSize": 11,
+  "editor.codeLensFontSize": 12,
   "editor.foldingHighlight": true,
   // "editor.largeFileOptimizations": true,
   "editor.largeFileOptimizations": false,
@@ -260,7 +261,9 @@
   "editor.find.autoFindInSelection": "multiline",
   // "editor.find.findOnType": false,
   // Chinese fonts support 中文测试
-  "editor.fontFamily": "'Iosevka Slab1 Light', 'Iosevka SS15 Light', 'Noto Serif SC', 'ZhuqueFangsong-Regular', 'Alibaba PuHuiTi 3.0'",
+  "editor.fontFamily": "'Aporetic Sans' ,'Iosevka SS04', 'Iosevka SS15 Light', 'Noto Sans SC', 'Alibaba PuHuiTi 3.0'",
+  // "editor.fontVariations": "'wdth' 75",
+  // "editor.fontWeight": "700",
   "editor.fontSize": 13,
   "editor.fontLigatures": true,
   "editor.formatOnSave": true,
@@ -498,7 +501,7 @@
     //     },
     //   }
     // },
-    "[One Monokai]": {
+    "[One Monokai], [Gruber Darker]": {
       "rules": {
         // "enum:cpp": "#829703",
         // "typeParameter:cpp": "#d19a66",
@@ -1057,44 +1060,14 @@
   /**********************************/
   /*********** todo-tree ************/
   /**********************************/
-  "todo-tree.general.tags": [
-    // "BUG",
-    // "FIXME",
-    // "HACK",
-    // "TODO",
-    // "[ ]",
-    // "[x]",
-    "[Marker]"
-  ],
-  // "todo-tree.highlights.customHighlight": {
-  //   "BUG": {
-  //     "background": "#da1111",
-  //     "foreground": "#111111",
-  //     "icon": "bug",
-  //     "iconColour": "#f236ff",
-  //     "rulerColour": "#ffffff"
-  //   },
-  //   "TAGS": {
-  //     "background": "#4aadcd",
-  //     "foreground": "#2a2a2a"
-  //   },
-  //   "[Marker]": {
-  //     "background": "#cb4c16",
-  //     "foreground": "#e6e6e6"
-  //   },
-  //   "TODO": {
-  //     "background": "#a1ff0a",
-  //     "foreground": "#1a1a1a"
-  //   }
-  // },
   "todo-tree.highlights.enabled": true,
   "todo-tree.regex.regex": "(//|#|<!--|;|/\\*|^|^\\s*(-|\\d+.))\\s*($TAGS)",
   /**********************************/
   /********** typescript ************/
   /**********************************/
-  "typescript.suggest.paths": false,
-  "typescript.tsc.autoDetect": "off",
-  "typescript.tsdk": "node_modules/typescript/lib",
+  "ts.suggest.paths": false,
+  "ts.tsc.autoDetect": "off",
+  "ts.tsdk": "node_modules/typescript/lib",
   /**********************************/
   /************** vim ***************/
   /**********************************/
@@ -1121,6 +1094,43 @@
   "vim.highlightedyank.enable": true,
   "vim.hlsearch": true,
   "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": [
+        "<leader>",
+        "a"
+      ],
+      "commands": [
+        "vscode-harpoon.addEditor"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "e"
+      ],
+      "commands": [
+        "vscode-harpoon.editEditors"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "p",
+        "e"
+      ],
+      "commands": [
+        "vscode-harpoon.editorQuickPick"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "1"
+      ],
+      "commands": [
+        "vscode-harpoon.gotoEditor1"
+      ]
+    },
     // {
     //   "before": [
     //     "#"
@@ -2620,7 +2630,7 @@
   "window.density.editorTabHeight": "compact",
   "window.dialogStyle": "native",
   "window.density.layout": "compact",
-  "window.zoomLevel": 0.9,
+  "window.zoomLevel": 1.2,
   /**********************************/
   /********** work benach ***********/
   /**********************************/
@@ -2629,7 +2639,7 @@
     "[One Monokai]": {
       "editorRuler.foreground": "#4747472c",
     },
-    "[Solarized*], [One Monokai]": {
+    "[Solarized*], [One Monokai], [*]": {
       // "editorBracketMatch.foreground": "#000",
       // 新增行的整行背景（半透明深绿）
       "diffEditor.insertedLineBackground": "#1c3318ac",
@@ -2757,7 +2767,8 @@
       // "editorBracketHighlight.foreground4": "#b430af",
       // "editorBracketHighlight.foreground5": "#da7e50",
       // "editorBracketHighlight.foreground6": "#f86effca",
-      "editorCodeLens.foreground": "#AB9DF2",
+      "editorCodeLens.foreground": "#fdfdfdcc",
+      // "editorCodeLens.background": "#010101",
     }
   },
   "workbench.editor.closeEmptyGroups": true,
@@ -2781,7 +2792,8 @@
   "workbench.externalBrowser": "chrome",
   "workbench.activityBar.compact": true,
   "workbench.editor.tabActionReserveSpace": false,
-  "workbench.experimental.modernUIEditorTabStyle": "connected",
+  "workbench.panel.showLabels": false,
+  "workbench.fontAliasing": "antialiased",
   /**********************************/
   /********* search editor **********/
   /**********************************/
@@ -2841,8 +2853,5 @@
   "diffEditor.renderSideBySide": true,
   "comments.openView": "never",
   "codemap.expandCommentOnFocus": false,
-  "workbench.panel.showLabels": false,
   "diffEditor.hideUnchangedRegions.enabled": true,
-  "chatgpt.localeOverride": "en-US",
-  "chatgpt.reviewDelivery": "inline",
 }
