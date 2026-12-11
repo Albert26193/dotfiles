@@ -83,6 +83,14 @@ local function indexOf(list, value)
 	return nil
 end
 
+--- Space id → 主显示器上的 Desktop 编号（1 起）；不在主屏返回 nil
+local function desktopIndexOf(spaceID)
+	if not spaceID then
+		return nil
+	end
+	return indexOf(userSpacesOnScreen(hs.screen.primaryScreen()), spaceID)
+end
+
 local function getMovableFocusedWindow()
 	local win = hs.window.focusedWindow()
 	if not win then
@@ -270,4 +278,5 @@ print(
 return {
 	switchToDesktop = switchToDesktop,
 	moveFocusedWindowToDesktop = moveFocusedWindowToDesktop,
+	desktopIndexOf = desktopIndexOf,
 }

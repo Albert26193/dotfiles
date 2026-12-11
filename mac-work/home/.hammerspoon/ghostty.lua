@@ -1,5 +1,6 @@
 -- Hammerspoon 脚本：Alt+J 切换 Ghostty，只在主显示器（拥有菜单栏的屏幕）上出现
 local spaces = require("hs.spaces")
+local mts = require("move-to-space")
 local screen = require("hs.screen")
 local app = hs.application
 local hotkey = hs.hotkey
@@ -10,6 +11,9 @@ local APP_NAME = "Ghostty" -- 目标应用名称
 
 -- 布局模式开关：true = 每次弹出全屏铺满主显示器；false = 恢复到上次隐藏时的位置
 local FULLSCREEN = false
+
+-- 自己发起的切 Desktop / 搬窗期间，space watcher 不能 hide
+local selfMoving = false
 
 -----------------------------------------------------------------
 -- 1️⃣ 把窗口强制放到 **主显示器**（primaryScreen）并按比例缩放
@@ -43,30 +47,51 @@ local function placeOnPrimaryScreen(win)
 end
 
 -----------------------------------------------------------------
--- 2️⃣ 将窗口搬到指定 Space（先确保在主显示器所在的 Space）
+-- 2️⃣ 把窗口弄到 targetSpace（当前 Desktop）
+--   已在当前 Desktop → 直接 focus（零成本）
+--   在别的 Desktop → ⌥N 切过去 → focus → 按住标题栏 + ⌥目标（macOS 26 上唯一可行的搬窗路径）
 -----------------------------------------------------------------
 local function moveWindowToSpace(win, targetSpace)
 	if not win then
 		return
 	end
 
-	local primaryScr = screen.primaryScreen()
-	local curScreen = win:screen()
-
-	-- 若窗口不在主显示器，则先搬过去
-	if curScreen:id() ~= primaryScr:id() then
-		local primarySpace = spaces.activeSpaceOnScreen(primaryScr)
-		spaces.moveWindowToSpace(win, primarySpace)
-		hs.timer.usleep(200000) -- 等待系统完成搬迁（0.2 秒，可酌情调大）
-		print("[moveWindowToSpace] 窗口先搬到主显示器所在的 Space")
+	local winSpaces = spaces.windowSpaces(win) or {}
+	local here = false
+	for _, sid in ipairs(winSpaces) do
+		if sid == targetSpace then
+			here = true
+			break
+		end
+	end
+	if here then
+		placeOnPrimaryScreen(win)
+		return
 	end
 
-	-- 再搬到目标 Space（仍然在主显示器上）
-	spaces.moveWindowToSpace(win, targetSpace)
-	print("[moveWindowToSpace] 窗口搬到目标 Space:", targetSpace)
+	local cur = winSpaces[1]
+	local fromIndex = mts.desktopIndexOf(cur)
+	local toIndex = mts.desktopIndexOf(targetSpace)
+	if not (fromIndex and toIndex) then
+		print("[moveWindowToSpace] 找不到 Desktop 编号，放弃搬窗")
+		return
+	end
 
-	-- 最后确保位置、大小仍在主显示器
-	placeOnPrimaryScreen(win)
+	print("[moveWindowToSpace] Ghostty 在 Desktop " .. fromIndex .. " → 搬回 " .. toIndex)
+	selfMoving = true
+	mts.switchToDesktop(fromIndex)
+
+	-- 等切桌面动画结束再 focus，否则系统会跟着 focus 再切一次
+	hs.timer.doAfter(0.9, function()
+		win:focus()
+		hs.timer.doAfter(0.15, function()
+			mts.moveFocusedWindowToDesktop(toIndex)
+			-- 搬窗（拖拽 + ⌥N）期间不能 hide，否则窗口会被系统钉到所有 Desktop
+			hs.timer.doAfter(2.2, function()
+				selfMoving = false
+			end)
+		end)
+	end)
 end
 
 -----------------------------------------------------------------
@@ -149,6 +174,9 @@ end)
 -- 4️⃣ Space 变化监听：一旦切到别的 Space，就隐藏 Ghostty
 -----------------------------------------------------------------
 local ghosttySpaceWatcher = spaces.watcher.new(function()
+	if selfMoving then
+		return
+	end
 	local ghostty = app.get(APP_NAME)
 	if ghostty then
 		ghostty:hide()
