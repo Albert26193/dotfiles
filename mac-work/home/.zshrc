@@ -69,3 +69,7 @@ fi
 
 # Added by Devin
 export PATH="/Users/albert/.codeium/windsurf/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/albert/.local/bin:$PATH"

@@ -565,7 +565,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-cvm",
-		"rootPath": "vscode-remote://ssh-remote+root.9.134.133.244.cvm/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.9.134.133.244.cvm/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -575,7 +575,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod1",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.65-aio1/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.65-aio1/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -585,7 +585,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod2",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.149-pod2/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.149-pod2/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -595,7 +595,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.14-pod3/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.14-pod3/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -605,7 +605,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod4",
-		"rootPath": "vscode-remote://ssh-remote+root.21.214.96.252-pod4/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.214.96.252-pod4/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -615,7 +615,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod5",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.71.79-pod5/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.71.79-pod5/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -625,7 +625,7 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod6",
-		"rootPath": "vscode-remote://ssh-remote+root.21.214.199.211-pod6/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.214.199.211-pod6/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -635,7 +635,17 @@
 	},
 	{
 		"name": "hy-data-pipeline-framework-pod7",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.49-pod7/data/workspace7/hy-data-pipeline-framework",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.49-pod7/data/workspace8/hy-data-pipeline-framework",
+		"paths": [],
+		"tags": [
+			"hpf"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "hy-data-pipeline-framework-tjj8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.251.168-tjj8/data/workspace8/hy-data-pipeline-framework",
 		"paths": [],
 		"tags": [
 			"hpf"
@@ -719,6 +729,96 @@
 		"paths": [],
 		"tags": [
 			"w7"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "cvm-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.9.134.133.244.cvm/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "aio1-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.65-aio1/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "p2-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.149-pod2/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "p3-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.14-pod3/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "p4-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.214.96.252-pod4/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "pod5-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.71.79-pod5/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "p6-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.214.199.211-pod6/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "p7-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.49-pod7/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "tjj8-w8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.251.168-tjj8/data/workspace8",
+		"paths": [],
+		"tags": [
+			"w8"
 		],
 		"enabled": true,
 		"profile": ""

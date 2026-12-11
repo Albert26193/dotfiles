@@ -501,7 +501,7 @@
     //     },
     //   }
     // },
-    "[One Monokai], [Gruber Darker]": {
+    "[One Monokai]": {
       "rules": {
         // "enum:cpp": "#829703",
         // "typeParameter:cpp": "#d19a66",

@@ -64,6 +64,16 @@ local function userSpacesOnScreen(screen)
 	return out
 end
 
+--- 模拟系统快捷键切 Desktop
+local function switchToDesktop(desktopIndex)
+	local key = desktopKey(desktopIndex)
+	if not key then
+		return false
+	end
+	eventtap.keyStroke(SWITCH_MODS, key, 0)
+	return true
+end
+
 local function indexOf(list, value)
 	for i, v in ipairs(list) do
 		if v == value then
@@ -256,3 +266,8 @@ print(
 		.. tostring(FOLLOW)
 		.. "）"
 )
+
+return {
+	switchToDesktop = switchToDesktop,
+	moveFocusedWindowToDesktop = moveFocusedWindowToDesktop,
+}
