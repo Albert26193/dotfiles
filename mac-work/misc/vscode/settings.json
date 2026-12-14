@@ -234,7 +234,7 @@
   "editor.aiStats.enabled": true,
   "editor.autoClosingBrackets": "languageDefined",
   "editor.autoIndent": "advanced",
-  "editor.codeLensFontSize": 12,
+  "editor.codeLensFontSize": 10,
   "editor.foldingHighlight": true,
   // "editor.largeFileOptimizations": true,
   "editor.largeFileOptimizations": false,

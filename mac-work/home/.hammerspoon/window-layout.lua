@@ -4,8 +4,8 @@
 --   ⌥⌘ + H → 聚焦左半边的窗口（最靠前的一扇）
 --   ⌥⌘ + L → 聚焦右半边的窗口（最靠前的一扇）
 --   ⌥⌘ + M → 最大化（铺满当前屏的可用区域）
---   ⌥⌘ + J → 左区宽度循环 1/2 → 2/3 → 1/3；左半边的窗叠左区，右半边的窗叠右区（剩余宽度）
---   ⌥⌘ + K → 右区宽度循环 1/2 → 2/3 → 1/3；同上
+--   ⌥⌘ + J → 焦点窗作 main 独占左区，宽度循环 1/2 → 2/3 → 1/3；其余窗全部叠到右区（剩余宽度）
+--   ⌥⌘ + K → main 与比例不动，右区叠着的窗轮转一扇到最前并聚焦；不是 J 布局时先按 J 排好（比例不变）
 --   ⌥⌘ + Enter → 左右区窗口互换，并各占 1/2
 
 local spaces = require("hs.spaces")
@@ -170,38 +170,87 @@ local function groupByHalf(focus, focusFallback, otherFallback)
 	return groups
 end
 
---- side: "left" | "right"，该侧区域宽度循环 1/2→2/3→1/3，对侧占剩余宽度
---- 按窗口中心归左右区；居中（≈铺满）的窗：焦点归 side，其它归对侧
-local function splitCycle(side)
+--- main 占左区 frac，其余同屏同 Space 窗全部叠到右区（剩余宽度）
+local function applyMainLayout(main, frac)
+	local sf = main:screen():frame()
+	main:setFrame(sideFractionFrame(sf, "left", frac), 0)
+	local right = sideFractionFrame(sf, "right", 1 - frac)
+	for _, win in ipairs(siblingWindows(main)) do
+		win:setFrame(right, 0)
+	end
+end
+
+--- 焦点窗作 main 放左区，宽度循环 1/2→2/3→1/3；其余窗全部叠到右区
+local function mainSplit()
+	local main = focusedStandardWindow()
+	if not main or main:isFullScreen() then
+		return
+	end
+	applyMainLayout(main, FRACTIONS[nextFractionIndex(main, "left")])
+	main:focus()
+end
+
+--- 是否为 J 布局：恰好一扇窗贴左且在档上，其余都在它右侧（定宽窗可能贴不到右边）；是则返回 main 与右区窗
+local function mainLayout(focus)
+	local all = siblingWindows(focus)
+	all[#all + 1] = focus
+
+	local main
+	for _, win in ipairs(all) do
+		if currentFractionIndex(win, "left") then
+			if main then
+				return nil
+			end
+			main = win
+		end
+	end
+	if not main then
+		return nil
+	end
+
+	local mf = main:frame()
+	local edge = mf.x + mf.w - main:screen():frame().w * TOL
+	local subset = {}
+	for _, win in ipairs(all) do
+		if win:id() ~= main:id() then
+			if win:frame().x < edge then
+				return nil
+			end
+			subset[#subset + 1] = win
+		end
+	end
+	return main, subset
+end
+
+--- main 与比例不动，把右区最靠后的一扇提到最前并聚焦：连按依次轮过每一扇
+--- 不是 J 布局时先以焦点窗作 main 排好，比例沿用 main 当前档（不在档上用 1/2）
+local function rotateSubset()
 	local focus = focusedStandardWindow()
 	if not focus or focus:isFullScreen() then
 		return
 	end
 
-	local otherSide = side == "left" and "right" or "left"
-	local groups = groupByHalf(focus, side, otherSide)
+	local main, subset = mainLayout(focus)
+	if not main then
+		main = focus
+		applyMainLayout(main, FRACTIONS[currentFractionIndex(main, "left") or 1])
+		subset = siblingWindows(main)
+	end
 
-	-- 档位以该侧已贴边的窗判定；都不在档上则从 1/2 开始
-	local idx = 1
-	for _, win in ipairs(groups[side]) do
-		if currentFractionIndex(win, side) then
-			idx = nextFractionIndex(win, side)
-			break
+	local order = {}
+	for i, w in ipairs(hs.window.orderedWindows()) do
+		order[w:id()] = i
+	end
+	local back, backIdx = nil, -1
+	for _, win in ipairs(subset) do
+		local i = order[win:id()] or math.huge
+		if i > backIdx then
+			back, backIdx = win, i
 		end
 	end
-	local frac = FRACTIONS[idx]
-	local sf = focus:screen():frame()
-	local frames = {
-		[side] = sideFractionFrame(sf, side, frac),
-		[otherSide] = sideFractionFrame(sf, otherSide, 1 - frac),
-	}
-
-	for half, wins in pairs(groups) do
-		for _, win in ipairs(wins) do
-			win:setFrame(frames[half], 0)
-		end
+	if back then
+		back:focus()
 	end
-	focus:focus()
 end
 
 --- 左右区窗口互换并均分；居中（≈铺满）的窗不动
@@ -292,11 +341,11 @@ hotkey.bind(mods, "m", function()
 end)
 
 hotkey.bind(mods, "j", function()
-	splitCycle("left")
+	mainSplit()
 end)
 
 hotkey.bind(mods, "k", function()
-	splitCycle("right")
+	rotateSubset()
 end)
 
 hotkey.bind(mods, "return", function()
@@ -304,5 +353,5 @@ hotkey.bind(mods, "return", function()
 end)
 
 print(
-	"[init] window-layout 已加载（⌥⌘+[/] 左右循环；⌥⌘+H/L 聚焦半窗；⌥⌘+M 最大化；⌥⌘+J/K 左区/右区 1/2→2/3→1/3；⌥⌘+Enter 左右互换均分）"
+	"[init] window-layout 已加载（⌥⌘+[/] 左右循环；⌥⌘+H/L 聚焦半窗；⌥⌘+M 最大化；⌥⌘+J main 独占左区 1/2→2/3→1/3；⌥⌘+K 右区轮转；⌥⌘+Enter 左右互换均分）"
 )
