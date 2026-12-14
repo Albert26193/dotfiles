@@ -18,6 +18,7 @@ M.DESKTOP_MAP = {
 -- CGWindowList 里的 owner 名字 → 显示名
 local APP_NAMES = {
 	["Visual Studio Code"] = "Code",
+	Code = "Code", -- 新版 VS Code 的 owner 名
 	Cursor = "Cursor",
 }
 
@@ -145,34 +146,34 @@ function M.report()
 	return table.concat(lines, "\n")
 end
 
---- 错位窗口计划，每行：当前 Desktop \t 目标 Desktop \t 标题
+--- 错位窗口计划，每行：当前 Desktop \t 目标 Desktop \t 窗口 id \t 标题
 function M.plan()
 	local lines = {}
 	for _, i in ipairs(M.scan() or {}) do
 		if i.target and i.current and i.target ~= i.current then
-			lines[#lines + 1] = table.concat({ i.current, i.target, i.title }, "\t")
+			lines[#lines + 1] = table.concat({ i.current, i.target, i.id, i.title }, "\t")
 		end
 	end
 	return table.concat(lines, "\n")
 end
 
---- 切到 Desktop；没找到窗口返回 false
-function M.switchTo(index)
-	return mts.switchToDesktop(index)
+--- 切到窗口所在的 Space（任意屏、任意编号）
+function M.switchTo(id)
+	local sid = (spaces.windowSpaces(id) or {})[1]
+	return sid ~= nil and spaces.gotoSpace(sid) == true
 end
 
---- 在当前 Desktop 上按标题找窗口，聚焦后搬到目标 Desktop
-function M.moveTitle(title, target)
-	for _, win in ipairs(hs.window.allWindows()) do
-		if win:isStandard() and win:title() == title then
-			win:focus()
-			hs.timer.doAfter(0.2, function()
-				mts.moveFocusedWindowToDesktop(target)
-			end)
-			return true
-		end
+--- 聚焦当前 Space 上的窗口，搬到目标 Desktop
+function M.move(id, target)
+	local win = hs.window.get(id)
+	if not win then
+		return false
 	end
-	return false
+	win:focus()
+	hs.timer.doAfter(0.2, function()
+		mts.moveFocusedWindowToDesktop(target)
+	end)
+	return true
 end
 
 return M

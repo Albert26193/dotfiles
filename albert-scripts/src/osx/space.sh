@@ -6,7 +6,7 @@
 function ab.space.vsc {
   local call='package.loaded["vsc-desktop"] = nil; return require("vsc-desktop")'
   local sep='────────────────────────────────────────────────────────────'
-  local from to title
+  local from to id title
 
   hs -c "$call.report()" 2>&1 | grep -v '^-- Loading extension'
 
@@ -17,11 +17,11 @@ function ab.space.vsc {
   fi
 
   echo "$sep"
-  while IFS=$'\t' read -r from to title; do
+  while IFS=$'\t' read -r from to id title; do
     # 先切到窗口所在 Desktop（macOS 只能搬眼前看得见的窗口）
-    hs -c "$call.switchTo($from)" </dev/null >/dev/null 2>&1
+    hs -c "$call.switchTo($id)" </dev/null >/dev/null 2>&1
     sleep 0.9
-    hs -c "$call.moveTitle('$title', $to)" </dev/null >/dev/null 2>&1
+    hs -c "$call.move($id, $to)" </dev/null >/dev/null 2>&1
     sleep 1.6
     echo "D$from → D$to  $title"
   done <<<"$plan"

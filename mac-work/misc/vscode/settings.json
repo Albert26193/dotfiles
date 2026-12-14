@@ -294,7 +294,7 @@
   "editor.scrollbar.vertical": "hidden",
   "editor.scrollBeyondLastLine": true,
   "editor.tokenColorCustomizations": {
-    "[*Monokai*]": {
+    "[Monokai*], [One Monokai], [One Monokai Classic]": {
       "textMateRules": [
         {
           "name": "Markdown - 加粗 (Bold)",
@@ -995,7 +995,8 @@
     "root.21.91.146.49-pod7": "linux",
     "albert.ark.frp": "linux",
     "wxywxywang-any33.devcloud.woa.com": "linux",
-    "root.21.91.251.168-tjj8": "linux"
+    "root.21.91.251.168-tjj8": "linux",
+    "albert.frp.24.21": "linux"
   },
   "remote.SSH.useLocalServer": false,
   "remoteHub.uncommittedChangesOnEntry": "none",
@@ -2639,7 +2640,7 @@
     "[One Monokai]": {
       "editorRuler.foreground": "#4747472c",
     },
-    "[Solarized*], [One Monokai], [*]": {
+    "[Solarized*], [One Monokai]": {
       // "editorBracketMatch.foreground": "#000",
       // 新增行的整行背景（半透明深绿）
       "diffEditor.insertedLineBackground": "#1c3318ac",
@@ -2788,7 +2789,6 @@
   "workbench.startupEditor": "none",
   "workbench.navigationControl.enabled": false,
   "workbench.preferredDarkColorTheme": "One Monokai",
-  "workbench.colorTheme": "One Monokai",
   "workbench.externalBrowser": "chrome",
   "workbench.activityBar.compact": true,
   "workbench.editor.tabActionReserveSpace": false,
@@ -2854,4 +2854,5 @@
   "comments.openView": "never",
   "codemap.expandCommentOnFocus": false,
   "diffEditor.hideUnchangedRegions.enabled": true,
+  "workbench.colorTheme": "Albert Gruber",
 }
