@@ -261,7 +261,7 @@
   "editor.find.autoFindInSelection": "multiline",
   // "editor.find.findOnType": false,
   // Chinese fonts support 中文测试
-  "editor.fontFamily": "'Aporetic Sans' ,'Iosevka SS04', 'Iosevka SS15 Light', 'Sarams', 'Noto  Serif SC', 'Alibaba PuHuiTi 3.0'",
+  "editor.fontFamily": "'Aporetic Sans' ,'Iosevka SS04', 'Iosevka SS15 Light', 'Sarasa Mono SC', 'Noto  Serif SC', 'Alibaba PuHuiTi 3.0'",
   // "editor.fontVariations": "'wdth' 75",
   // "editor.fontWeight": "700",
   "editor.fontSize": 13,
@@ -1037,7 +1037,7 @@
     "LC_ALL": "en_US.UTF-8",
     "LC_CTYPE": "en_US.UTF-8"
   },
-  "terminal.integrated.fontFamily": "Iosevka Slab Light, IosevkaTermSlab Nerd Font, Noto Serif SC",
+  "terminal.integrated.fontFamily": "Sarasa Mono SC, IosevkaTermSlab Nerd Font, Noto Serif SC",
   "terminal.integrated.fontSize": 13,
   "terminal.integrated.fontLigatures.enabled": true,
   "terminal.integrated.macOptionClickForcesSelection": false,
