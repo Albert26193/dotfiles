@@ -54,7 +54,7 @@
       "args": [
         "vsc.get.path",
         "${workspaceFolder}",
-        "note/A-Issue/{basename}/{branch}"
+        "note/1-Projects/{basename}/{branch}"
       ],
       "group": "none",
       "presentation": {
@@ -94,7 +94,7 @@
       "args": [
         "vsc.open.latest",
         "${workspaceFolder}",
-        "{proj}/note/A-Issue/{basename}/{branch}/plans"
+        "{proj}/note/1-Projects/{basename}/{branch}/plans"
       ],
       "group": "none",
       "presentation": {
@@ -113,7 +113,7 @@
       "args": [
         "vsc.open.latest",
         "${workspaceFolder}",
-        "{proj}/note/A-Issue/{basename}/{branch}/chat"
+        "{proj}/note/1-Projects/{basename}/{branch}/chat"
       ],
       "group": "none",
       "presentation": {
@@ -132,7 +132,7 @@
       "args": [
         "vsc.open.seq",
         "${workspaceFolder}",
-        "{proj}/note/A-Issue/{basename}/{branch}/iters",
+        "{proj}/note/1-Projects/{basename}/{branch}/iters",
         "iter-{n}-{topic}.md",
         "# iter-{n}: {topic}"
       ],
@@ -153,7 +153,7 @@
       "args": [
         "vsc.new.seq",
         "${workspaceFolder}",
-        "{proj}/note/A-Issue/{basename}/{branch}/iters",
+        "{proj}/note/1-Projects/{basename}/{branch}/iters",
         "iter-{n}-{topic}.md",
         "# iter-{n}: {topic}",
         "${input:iter_topic}"
@@ -175,7 +175,7 @@
       "args": [
         "vsc.open.latest",
         "${workspaceFolder}",
-        "{proj}/note/A-Issue/{basename}/{branch}/ptree"
+        "{proj}/note/1-Projects/{basename}/{branch}/ptree"
       ],
       "group": "none",
       "presentation": {
@@ -194,7 +194,7 @@
       "args": [
         "vsc.open.seq",
         "${workspaceFolder}",
-        "{proj}/note/A-Issue/{basename}/{branch}/bugs",
+        "{proj}/note/1-Projects/{basename}/{branch}/bugs",
         "{n}-bug.md",
         "# bug-{n}: {topic}"
       ],

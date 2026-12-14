@@ -643,7 +643,7 @@ function vsc.get.branch() {
 
 # Copy the path a template resolves to, e.g. the branch-scoped issue dir.
 #   $1 project dir
-#   $2 path template, e.g. '{proj}/note/A-Issue/{basename}/{branch}'
+#   $2 path template, e.g. '{proj}/note/1-Projects/{basename}/{branch}'
 function vsc.get.path() {
   [[ $# -eq 2 ]] && [[ -n "$2" ]] || {
     echo "Usage: vsc.get.path <proj_dir> <path_template>" >&2
