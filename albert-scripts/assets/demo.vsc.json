@@ -107,25 +107,6 @@
       "problemMatcher": []
     },
     {
-      "label": "vsc.open.chat",
-      "type": "shell",
-      "command": "${env:HOME}/.albert-scripts/bin/vsc-task",
-      "args": [
-        "vsc.open.latest",
-        "${workspaceFolder}",
-        "{proj}/note/1-Projects/{basename}/{branch}/chat"
-      ],
-      "group": "none",
-      "presentation": {
-        "echo": false,
-        "reveal": "silent",
-        "focus": false,
-        "panel": "shared",
-        "group": "last"
-      },
-      "problemMatcher": []
-    },
-    {
       "label": "vsc.open.iter",
       "type": "shell",
       "command": "${env:HOME}/.albert-scripts/bin/vsc-task",
@@ -195,7 +176,7 @@
         "vsc.open.seq",
         "${workspaceFolder}",
         "{proj}/note/1-Projects/{basename}/{branch}/bugs",
-        "{n}-bug.md",
+        "{n}.{topic}.md",
         "# bug-{n}: {topic}"
       ],
       "group": "none",
