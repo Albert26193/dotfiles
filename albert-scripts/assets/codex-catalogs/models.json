@@ -1,0 +1,11 @@
+[
+{"slug":"claude-opus-5-5","name":"Claude Opus 5.5","t":"d","ctx":1000000,"r":["low","medium","high","xhigh"],"def":"high"},
+{"slug":"remote-magpie/auto/claude-fable-5-2","name":"Claude Fable 5.2","t":"d","ctx":1000000,"r":["low","medium","high","xhigh","max","ultra"],"def":"high"},
+{"slug":"auto/claude-sonnet-5-5","name":"Claude Sonnet 5.5","t":"d","ctx":1000000,"r":["low","medium","high","xhigh","max","ultra"],"def":"high"},
+{"slug":"auto/gemini-4-neon","name":"Gemini 4 Neon","t":"d","ctx":1048576,"r":["low","medium","high","xhigh","ultra"],"def":"high"},
+{"slug":"auto/gemini-4-carbon","name":"Gemini 4 Carbon","t":"d","ctx":1048576,"r":["low","medium","high","ultra"],"def":"high"},
+{"slug":"remote-magpie/auto/gpt-6.1-sol","name":"GPT-6.1-Sol","t":"g","ctx":1000000,"r":["low","medium","high","xhigh","max","ultra"],"def":"low"},
+{"slug":"remote-magpie/auto/gpt-6.2-sol","name":"GPT-6.2-Sol","t":"g","ctx":1050000,"r":["low","medium","high","xhigh","max","ultra"],"def":"low"},
+{"slug":"remote-magpie/auto/gpt-6.3-astra","name":"GPT-6.3-Astra","t":"g","ctx":1050000,"r":["low","medium","high","xhigh","max","ultra"],"def":"low"},
+{"slug":"auto/deepseek-v4.1-flash-1017","name":"DeepSeek V4.1 Flash","t":"d","ctx":1048576,"r":["none","low","high","max","ultra"],"def":"high"}
+]
