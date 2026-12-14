@@ -234,7 +234,7 @@
   "editor.aiStats.enabled": true,
   "editor.autoClosingBrackets": "languageDefined",
   "editor.autoIndent": "advanced",
-  "editor.codeLensFontSize": 10,
+  "editor.codeLensFontSize": 11,
   "editor.foldingHighlight": true,
   // "editor.largeFileOptimizations": true,
   "editor.largeFileOptimizations": false,
@@ -2631,7 +2631,7 @@
   "window.density.editorTabHeight": "compact",
   "window.dialogStyle": "native",
   "window.density.layout": "compact",
-  "window.zoomLevel": 1.2,
+  "window.zoomLevel": 1.1,
   /**********************************/
   /********** work benach ***********/
   /**********************************/
