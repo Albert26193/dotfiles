@@ -28,7 +28,13 @@
     "npm:@tifan/pi-inline-skills",
     "npm:@narumitw/pi-statusline",
     "npm:pi-subagents",
-    "npm:pi-lens",
+    {
+      "source": "npm:pi-lens",
+      "extensions": [],
+      "skills": [],
+      "prompts": [],
+      "themes": []
+    },
     "npm:pi-web-access",
     {
       "source": "npm:@estebanforge/pi-antigravity-bridge",
