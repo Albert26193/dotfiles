@@ -660,31 +660,64 @@ function vsc.get.path() {
   echo "$resolved" | vsc.osc.copy
 }
 
+# Compute and copy the merge-base commit between HEAD and the first matching
+# base branch. Explicit branch arg(s) are tried first, then origin/HEAD and
+# common defaults (origin/* refs before local branches).
+#   $1    project dir
+#   $2... optional preferred branch name(s), e.g. main master
 function vsc.get.mergebase() {
-  local proj_dir
-  proj_dir="$(vsc.expand.var "$1")" || return 1
-  local master_branch
-  master_branch="$(vsc.expand.var "$2")" || return 1
-
-  [[ -z "$proj_dir" ]] && {
+  [[ $# -ge 1 && -n "$1" ]] || {
     echo "Error: project directory is required." >&2
     return 1
   }
-  [[ -z "$master_branch" ]] && {
-    echo "Error: master branch name is required." >&2
-    return 1
-  }
+
+  local proj_dir
+  proj_dir="$(vsc.expand.var "$1")" || return 1
+  shift
+
   [[ -d "$proj_dir" ]] || {
     echo "Error: project directory does not exist: $proj_dir" >&2
     return 1
   }
 
-  local diff_commit_hash
-  diff_commit_hash=$(git -C "$proj_dir" merge-base "origin/$master_branch" HEAD 2>/dev/null)
-  [[ -z "$diff_commit_hash" ]] && {
-    echo "Error: could not compute merge-base." >&2
-    return 1
-  }
+  local -a default_branches=("main" "master" "develop" "dev" "trunk")
+  local -a remote_refs=()
+  local -a local_refs=()
+  local arg branch
 
-  echo "$diff_commit_hash" | vsc.osc.copy
+  for arg in "$@"; do
+    [[ -z "$arg" ]] && continue
+    branch="$(vsc.expand.var "$arg")" || return 1
+    if [[ "$branch" == */* ]]; then
+      remote_refs+=("$branch")
+    else
+      remote_refs+=("origin/$branch")
+      local_refs+=("$branch")
+    fi
+  done
+
+  remote_refs+=("origin/HEAD")
+  for branch in "${default_branches[@]}"; do
+    remote_refs+=("origin/$branch")
+    local_refs+=("$branch")
+  done
+
+  local ref diff_commit_hash
+  local seen_refs=""
+  local -a tried_refs=()
+  for ref in "${remote_refs[@]}" "${local_refs[@]}"; do
+    case "|${seen_refs}|" in
+      *"|${ref}|"*) continue ;;
+    esac
+    seen_refs="${seen_refs:+${seen_refs}|}${ref}"
+    tried_refs+=("$ref")
+
+    if diff_commit_hash="$(git -C "$proj_dir" merge-base "$ref" HEAD 2>/dev/null)" && [[ -n "$diff_commit_hash" ]]; then
+      echo "$diff_commit_hash" | vsc.osc.copy
+      return 0
+    fi
+  done
+
+  echo "Error: could not compute merge-base (tried: ${tried_refs[*]})." >&2
+  return 1
 }
