@@ -36,7 +36,14 @@
     },
     "npm:pi-web-access",
     "npm:@estebanforge/pi-antigravity-bridge",
-    "npm:billion-context"
+    "npm:billion-context",
+    {
+      "source": "npm:pi-agent-suite",
+      "extensions": ["extensions/remote-image/index.ts"],
+      "skills": [],
+      "prompts": [],
+      "themes": []
+    }
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",

@@ -40,7 +40,15 @@
       "source": "npm:@estebanforge/pi-antigravity-bridge",
       "extensions": []
     },
-    "npm:pi-prose"
+    "npm:pi-prose",
+    "npm:pi-paster",
+    {
+      "source": "npm:pi-agent-suite",
+      "extensions": ["extensions/remote-image/index.ts"],
+      "skills": [],
+      "prompts": [],
+      "themes": []
+    }
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
