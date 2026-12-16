@@ -4,6 +4,10 @@
 # ---------------------- cc -----------------------
 export CLAUDE_CODE_AUTO_COMPACT_WINDOW=600000
 
+# ---------------------- pi -----------------------
+# pi-agent-suite remote-image: Ctrl+V pulls the local clipboard image via SSH reverse tunnel
+export PI_AGENT_SUITE_MODE=remote
+
 # --------------------- cpp -----------------------
 # ulimit -c unlimited
 # export USE_CCACHE=1
