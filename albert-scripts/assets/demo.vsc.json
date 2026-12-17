@@ -48,13 +48,14 @@
       "problemMatcher": []
     },
     {
-      "label": "vsc.copy_locate",
+      "label": "vsc.locate.chat",
       "type": "shell",
       "command": "${env:HOME}/.albert-scripts/bin/vsc-task",
       "args": [
-        "vsc.get.path",
+        "vsc.open.latest",
         "${workspaceFolder}",
-        "note/1-Projects/{basename}/{branch}"
+        "{proj}/note/1-Projects/{basename}/{branch}",
+        { "value": "*", "quoting": "strong" }
       ],
       "group": "none",
       "presentation": {
@@ -169,15 +170,37 @@
       "problemMatcher": []
     },
     {
-      "label": "vsc.open.bugs",
+      "label": "vsc.open.lessons",
       "type": "shell",
       "command": "${env:HOME}/.albert-scripts/bin/vsc-task",
       "args": [
         "vsc.open.seq",
         "${workspaceFolder}",
-        "{proj}/note/1-Projects/{basename}/{branch}/bugs",
-        "{n}.{topic}.md",
-        "# bug-{n}: {topic}"
+        "{proj}/note/1-Projects/{basename}/{branch}/lessons",
+        "iter-{n}-{topic}.md",
+        "# iter-{n}: {topic}"
+      ],
+      "group": "none",
+      "presentation": {
+        "echo": false,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "group": "last"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "vsc.new.lessons",
+      "type": "shell",
+      "command": "${env:HOME}/.albert-scripts/bin/vsc-task",
+      "args": [
+        "vsc.new.seq",
+        "${workspaceFolder}",
+        "{proj}/note/1-Projects/{basename}/{branch}/lessons",
+        "iter-{n}-{topic}.md",
+        "# iter-{n}: {topic}",
+        "${input:iter_topic}"
       ],
       "group": "none",
       "presentation": {
