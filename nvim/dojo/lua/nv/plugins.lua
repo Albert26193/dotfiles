@@ -378,7 +378,7 @@ lazy.setup({
       },
       opts = {
         ensure_installed = {
-          'lua_ls', 'pyright', 'bashls', 'ts_ls',
+          'lua_ls', 'ty', 'bashls', 'ts_ls',
           'html', 'cssls', 'jsonls',
         },
         automatic_installation = true,

@@ -70,7 +70,7 @@ vim.diagnostic.config({
 -- Servers to setup
 local servers = {
   'lua_ls',
-  'pyright',
+  'ty',
   'bashls',
   'ts_ls',
   'html',
