@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.9.1",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dracula",
   "hideThinkingBlock": true,
   "tuiMode": "fullscreen",
@@ -42,9 +42,12 @@
     },
     "npm:pi-prose",
     "npm:pi-paster",
+    "npm:billion-context",
     {
       "source": "npm:pi-agent-suite",
-      "extensions": ["extensions/remote-image/index.ts"],
+      "extensions": [
+        "extensions/remote-image/index.ts"
+      ],
       "skills": [],
       "prompts": [],
       "themes": []
@@ -53,10 +56,11 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.20.0",
-    "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.7",
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0"
+    "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.10",
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.2",
+    "{\"source\":\"npm:pi-agent-suite\",\"scope\":\"user\"}": "2.24.1"
   },
   "radiusIntroShown": true
 }

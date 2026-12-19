@@ -42,6 +42,7 @@
     },
     "npm:pi-prose",
     "npm:pi-paster",
+    "npm:billion-context",
     {
       "source": "npm:pi-agent-suite",
       "extensions": [
