@@ -2,5 +2,9 @@
   "providers": {},
   "pi": {
     "subagents": false
+  },
+  "compress": {
+    "nudgeGrowthTokens": 150000,
+    "requireNudge": true
   }
 }
