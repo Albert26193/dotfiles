@@ -15,7 +15,7 @@
     "+codemode"
   ],
   "defaultProvider": "magpie",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "remote-magpie/auto/claude-opus-5-6",
   "defaultThinkingLevel": "high",
   "enabledModels": [
     "llmintro/*",
