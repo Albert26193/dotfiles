@@ -6,7 +6,7 @@
 --   ⌥⌘ + M → 最大化（铺满当前屏的可用区域）
 --   ⌥⌘ + J → 焦点窗作 main 独占左区，宽度循环 1/2 → 2/3 → 1/3；其余窗全部叠到右区（剩余宽度）
 --   ⌥⌘ + K → main 与比例不动，右区叠着的窗轮转一扇到最前并聚焦；不是 J 布局时先按 J 排好（比例不变）
---   ⌥⌘ + Enter → 左右区窗口互换，并各占 1/2
+--   ⌥⌘ + Enter → 左右区窗口互换，并各占 1/2；之后聚焦左区最靠前的窗
 
 local spaces = require("hs.spaces")
 local hotkey = hs.hotkey
@@ -253,7 +253,7 @@ local function rotateSubset()
 	end
 end
 
---- 左右区窗口互换并均分；居中（≈铺满）的窗不动
+--- 左右区窗口互换并均分；居中（≈铺满）的窗不动；之后聚焦左区最靠前的窗
 local function swapHalves()
 	local focus = focusedStandardWindow()
 	if not focus or focus:isFullScreen() then
@@ -271,7 +271,23 @@ local function swapHalves()
 			win:setFrame(frames[half], 0)
 		end
 	end
-	focus:focus()
+
+	-- 原右区的窗现在在左区：聚焦其中最靠前的一扇；左区为空则保持原焦点
+	local target = focus
+	if #groups.right > 0 then
+		local order = {}
+		for i, w in ipairs(hs.window.orderedWindows()) do
+			order[w:id()] = i
+		end
+		local frontIdx = math.huge
+		for _, win in ipairs(groups.right) do
+			local i = order[win:id()] or math.huge
+			if i <= frontIdx then
+				target, frontIdx = win, i
+			end
+		end
+	end
+	target:focus()
 end
 
 --- 同屏、同 Space、可布局、中心落在指定半边的标准窗
