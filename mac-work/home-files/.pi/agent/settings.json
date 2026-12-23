@@ -20,7 +20,8 @@
   "enabledModels": [
     "llmintro/*",
     "deepseek/*",
-    "magpie/**"
+    "magpie/**",
+    "mp-local/**"
   ],
   "packages": [
     "npm:pi-tidy",

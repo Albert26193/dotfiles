@@ -21,6 +21,7 @@
     "llmintro/*",
     "deepseek/*",
     "magpie/**",
+    "mp-local/**",
     "minimax-plan/*"
   ],
   "packages": [
