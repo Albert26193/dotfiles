@@ -368,6 +368,20 @@
     {
         "key": "cmd+up",
         "command": "codemap.prevKeyPoint"
-    }
+    },
     /////////////////
+    // 当在普通文本编辑器中时，切换到 Markdown Editor
+    {
+        "key": "cmd+shift+v", // 你可以换成任何不冲突的快捷键
+        "command": "reopenActiveEditorWith",
+        "args": "vscode.markdown.editor",
+        "when": "resourceLangId == markdown && activeCustomEditorId != 'vscode.markdown.editor'"
+    },
+    // 当已经在 Markdown Editor 中时，切回普通文本编辑器
+    {
+        "key": "cmd+shift+v",
+        "command": "reopenActiveEditorWith",
+        "args": "default",
+        "when": "activeCustomEditorId == 'vscode.markdown.editor'"
+    }
 ]

@@ -40,7 +40,9 @@
     "npm:billion-context",
     {
       "source": "npm:pi-agent-suite",
-      "extensions": ["extensions/remote-image/index.ts"],
+      "extensions": [
+        "extensions/remote-image/index.ts"
+      ],
       "skills": [],
       "prompts": [],
       "themes": []
@@ -52,6 +54,7 @@
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.2",
     "{\"source\":\"npm:@narumitw/pi-statusline\",\"scope\":\"user\"}": "0.51.9",
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0"
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0",
+    "{\"source\":\"npm:pi-agent-suite\",\"scope\":\"user\"}": "2.25.1"
   }
 }

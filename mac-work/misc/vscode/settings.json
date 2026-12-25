@@ -803,6 +803,9 @@
   "go.toolsManagement.autoUpdate": true,
   "go.vetOnSave": "off",
   "gopls": {
+    "buildFlags": [
+      "-test=false"
+    ],
     "ui.semanticTokens": true,
     "ui.completion.usePlaceholders": false // 对应 ccls 禁用 snippet
   },
@@ -2855,4 +2858,7 @@
   "codemap.expandCommentOnFocus": false,
   "diffEditor.hideUnchangedRegions.enabled": true,
   "workbench.colorTheme": "Albert Gruber",
+  "pendant.sidebarSessionsOnly": true,
+  "pendant.sessionRailPosition": "right",
+  "pendant.chatWidth": "standard",
 }
