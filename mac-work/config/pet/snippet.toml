@@ -34,3 +34,9 @@ docker system prune -a"""
   Output = ""
   Tag = []
   command = "pi update && pi update --extensions"
+
+[[Snippets]]
+  Description = "Turn off the display and keep Mac awake (Ctrl+C to stop)"
+  Output = ""
+  Tag = ["mac", "sleep"]
+  command = "pmset displaysleepnow && caffeinate -i"
