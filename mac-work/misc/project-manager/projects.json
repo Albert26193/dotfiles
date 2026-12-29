@@ -10,11 +10,11 @@
 		"profile": ""
 	},
 	{
-		"name": "aio1-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.65-aio1/data/workspace3",
+		"name": "Nexa-Pipeline-pod1",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.65-aio1/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -40,11 +40,11 @@
 		"profile": ""
 	},
 	{
-		"name": "cvm-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.9.134.133.244.cvm/data/workspace3",
+		"name": "Nexa-Pipeline-cvm",
+		"rootPath": "vscode-remote://ssh-remote+root.9.134.133.244.cvm/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -60,11 +60,11 @@
 		"profile": ""
 	},
 	{
-		"name": "p2-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.149-pod2/data/workspace3",
+		"name": "Nexa-Pipeline-pod2",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.235.149-pod2/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -80,11 +80,11 @@
 		"profile": ""
 	},
 	{
-		"name": "p3-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.14-pod3/data/workspace3",
+		"name": "Nexa-Pipeline-pod3",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.146.14-pod3/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -100,11 +100,11 @@
 		"profile": ""
 	},
 	{
-		"name": "p4-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.214.96.252-pod4/data/workspace3",
+		"name": "Nexa-Pipeline-pod4",
+		"rootPath": "vscode-remote://ssh-remote+root.21.214.96.252-pod4/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -140,11 +140,11 @@
 		"profile": ""
 	},
 	{
-		"name": "p6-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.214.199.211-pod6/data/workspace3",
+		"name": "Nexa-Pipeline-pod6",
+		"rootPath": "vscode-remote://ssh-remote+root.21.214.199.211-pod6/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -170,11 +170,11 @@
 		"profile": ""
 	},
 	{
-		"name": "pod5-w3",
-		"rootPath": "vscode-remote://ssh-remote+root.21.91.71.79-pod5/data/workspace3",
+		"name": "Nexa-Pipeline-pod5",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.71.79-pod5/data/ws-9-nexa-pipeline/Nexa-Pipeline",
 		"paths": [],
 		"tags": [
-			"w3"
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""
@@ -819,6 +819,16 @@
 		"paths": [],
 		"tags": [
 			"w8"
+		],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "Nexa-Pipeline-tjj8",
+		"rootPath": "vscode-remote://ssh-remote+root.21.91.251.168-tjj8/data/ws-9-nexa-pipeline/Nexa-Pipeline",
+		"pathscvm": [],
+		"tags": [
+			"nexa-pipeline"
 		],
 		"enabled": true,
 		"profile": ""

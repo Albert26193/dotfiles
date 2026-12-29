@@ -2857,8 +2857,8 @@
   "comments.openView": "never",
   "codemap.expandCommentOnFocus": false,
   "diffEditor.hideUnchangedRegions.enabled": true,
-  "workbench.colorTheme": "Albert Gruber",
   "pendant.sidebarSessionsOnly": true,
   "pendant.sessionRailPosition": "right",
   "pendant.chatWidth": "standard",
+  "workbench.colorTheme": "Albert Gruber",
 }
