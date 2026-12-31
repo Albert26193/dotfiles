@@ -54,19 +54,19 @@ x = 0
 y = 2
 
 [font.bold]
-family = "IosevkaTermSlab Nerd Font"
-style = "Normal"
+family = "Sarasa Term SC"
+style = "Regular"
 
 [font.bold_italic]
-family = "IosevkaTermSlab Nerd Font"
-style = "Normal Italic"
+family = "Sarasa Term SC"
+style = "Italic"
 
 [font.italic]
-family = "IosevkaTermSlab Nerd Font"
+family = "Sarasa Term SC"
 style = "Italic"
 
 [font.normal]
-family = "IosevkaTermSlab Nerd Font"
+family = "Sarasa Term SC"
 style = "Light"
 
 [window]
