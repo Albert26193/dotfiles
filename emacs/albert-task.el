@@ -1,0 +1,130 @@
+;;; albert-task.el --- Run workspace tasks from Emacs -*- lexical-binding: t; -*-
+
+(require 'cl-lib)
+(require 'compile)
+(require 'project)
+(require 'subr-x)
+
+(defun albert-read-tasks (file)
+  "Parse JSONC without stripping comment-like text inside JSON strings."
+  (with-temp-buffer
+    (insert-file-contents file)
+    (goto-char (point-min))
+    (while (re-search-forward (rx (or "\"" "//" "/*")) nil t)
+      (pcase (match-string 0)
+        ("\"" (backward-char) (forward-sexp))
+        ("//" (delete-region (- (point) 2) (line-end-position)))
+        ("/*" (let ((start (- (point) 2))) (search-forward "*/") (delete-region start (point))))))
+    (goto-char (point-min))
+    (while (re-search-forward (rx (or "\"" (seq "," (* space) (any "}]")))) nil t)
+      (if (equal (match-string 0) "\"") (progn (backward-char) (forward-sexp))
+        (delete-region (match-beginning 0) (1+ (match-beginning 0)))))
+    (goto-char (point-min))
+    (json-parse-buffer :object-type 'alist :array-type 'list)))
+
+(defun albert-task-input (id inputs)
+  (let* ((input (cl-find id inputs :key (lambda (i) (alist-get 'id i)) :test #'equal))
+         (prompt (concat (or (alist-get 'description input) id) ": ")))
+    (pcase (alist-get 'type input)
+      ("promptString" (if (eq t (alist-get 'password input))
+                          (user-error "Password inputs cannot be passed on the command line")
+                        (read-string prompt nil nil (alist-get 'default input))))
+      ("pickString"
+       (let ((choices (mapcar (lambda (item) (if (stringp item) (cons item item)
+                                              (cons (alist-get 'label item) (alist-get 'value item))))
+                              (alist-get 'options input))))
+         (cdr (assoc (completing-read prompt choices nil t) choices))))
+      (_ (user-error "Unsupported input: %s" id)))))
+
+(defun albert-task-env (name)
+  (or (if (file-remote-p default-directory)
+          (with-temp-buffer
+            (when (zerop (process-file "printenv" nil t nil name))
+              (string-trim-right (buffer-string))))
+        (getenv name))
+      (user-error "Unset variable: %s" name)))
+
+(defun albert-task-expand (value inputs cache)
+  "Substitute workspace variables in VALUE using the execution host's paths."
+  (let ((root (directory-file-name (file-local-name default-directory))))
+    (replace-regexp-in-string
+     "${\\([^}]+\\)}"
+     (lambda (token)
+       (let ((var (substring token 2 -1)))
+         (or (gethash var cache)
+             (puthash var
+                      (pcase var
+                        ("workspaceFolder" root)
+                        ("workspaceFolderBasename" (file-name-nondirectory root))
+                        ("file" (file-local-name (or buffer-file-name (user-error "No current file"))))
+                        ("relativeFile" (file-relative-name (or buffer-file-name (user-error "No current file"))))
+                        ("selectedText" (buffer-substring-no-properties (region-beginning) (region-end)))
+                        ((pred (string-prefix-p "input:")) (albert-task-input (substring var 6) inputs))
+                        ((pred (string-prefix-p "env:"))
+                         (albert-task-env (substring var 4)))
+                        (_ (user-error "Unsupported task variable: %s" var)))
+                      cache))))
+     (if (stringp value) value (alist-get 'value value)) t t)))
+
+(defun albert-vsc-task (command args)
+  "Receive paths or clipboard text from vsc-task, including over TRAMP."
+  (let ((remote (file-remote-p default-directory))
+        (result (with-temp-buffer
+                  (unless (zerop (apply #'process-file "env" nil t nil "ALBERT_EMACS_TASK=1" command args))
+                    (user-error "%s" (buffer-string)))
+                  (string-trim-right (buffer-string)))))
+    (cond ((equal (car args) "vsc.pick.fzf")
+           (let ((files (split-string result "\n" t)))
+             (unless files (user-error "No files found"))
+             (find-file (concat remote (completing-read "File: " files nil t)))))
+          ((string-match "^EMACS_OPEN\t\\(.+\\)$" result)
+           (find-file (concat remote (match-string 1 result))))
+          ((string-match "^EMACS_COPY\t\\(.+\\)$" result)
+           (kill-new (match-string 1 result)) (message "Copied %s" (current-kill 0)))
+          (t (message "%s" result)))))
+
+(defun albert-run-task ()
+  "Select a shell/process task, falling back to the dotfiles template."
+  (interactive)
+  (let* ((default-directory (if-let* ((project (project-current))) (project-root project) default-directory))
+         (workspace (expand-file-name ".vscode/tasks.json"))
+         (local-config (file-readable-p workspace))
+         (config (albert-read-tasks (if local-config workspace
+                                      (expand-file-name "../albert-scripts/assets/demo.vsc.json" albert-config-dir))))
+         (tasks (cl-loop for task in (alist-get 'tasks config)
+                         when (and (alist-get 'command task) (member (alist-get 'type task) '("shell" "process")))
+                         collect (cons (alist-get 'label task) task)))
+         (label (if tasks (completing-read (if local-config "Task: " "Task (template): ") tasks nil t)
+                  (user-error "No shell or process tasks in %s" workspace)))
+         (task (cdr (assoc label tasks)))
+         (cache (make-hash-table :test #'equal))
+         (expand (lambda (v) (albert-task-expand v (alist-get 'inputs config) cache)))
+         (command (funcall expand (alist-get 'command task)))
+         (args (mapcar expand (alist-get 'args task)))
+         (options (append (alist-get 'options task) (alist-get 'options config)))
+         (cwd (alist-get 'cwd options))
+         (default-directory (if cwd (file-name-as-directory
+                                     (concat (file-remote-p default-directory)
+                                             (expand-file-name (funcall expand cwd) (file-local-name default-directory))))
+                              default-directory)))
+    (when (or (alist-get 'dependsOn task) (alist-get 'env options))
+      (user-error "This runner does not handle dependsOn or options.env"))
+    (if (and (member (car args) '("vsc.get.branch" "vsc.get.mergebase" "vsc.get.path" "vsc.pick.fzf"
+                                  "vsc.open.vscode" "vsc.open.at" "vsc.open.latest" "vsc.open.seq" "vsc.new.seq"))
+             (string-suffix-p "/.albert-scripts/bin/vsc-task" command)
+             (equal command (concat (or (gethash "env:HOME" cache) (albert-task-env "HOME"))
+                                    "/.albert-scripts/bin/vsc-task")))
+        (when (or (not local-config)
+                  (yes-or-no-p (format "Run %s? " (combine-and-quote-strings args))))
+          (albert-vsc-task command args))
+      (let* ((shell (and (equal (alist-get 'type task) "shell") (alist-get 'shell options)))
+             (line (string-join (cons (if (equal (alist-get 'type task) "process")
+                                          (shell-quote-argument command) command)
+                                      (mapcar #'shell-quote-argument args)) " "))
+             (run (if shell (mapconcat #'shell-quote-argument
+                                       (append (list (alist-get 'executable shell))
+                                               (or (alist-get 'args shell) '("-c")) (list line)) " ")
+                    line)))
+        (compile (read-shell-command "Run: " run))))))
+
+(provide 'albert-task)

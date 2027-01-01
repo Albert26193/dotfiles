@@ -26,6 +26,14 @@
     ~/: ./home/.*
     ~/.config/: ./config/*
     ~/.albert-scripts/: ../albert-scripts
+    ~/.emacs.d/init.el:
+      path: ../emacs/init.el
+      force: false
+      glob: false
+    ~/.emacs.d/projects.json:
+      path: ./misc/project-manager/projects.json
+      force: false
+      glob: false
 
     # zed
     ~/.config/zed/settings.json: ./misc/zed/settings.json

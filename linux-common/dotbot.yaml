@@ -24,6 +24,14 @@
     ~/: ./home/.*
     ~/.config/: ./config/*
     ~/.albert-scripts/: ../albert-scripts
+    ~/.emacs.d/init.el:
+      path: ../emacs/init.el
+      force: false
+      glob: false
+    ~/.emacs.d/projects.json:
+      path: ../mac-common/misc/project-manager/projects.json
+      force: false
+      glob: false
 
     # AI agents
     ~/.claude/: ./home-files/.claude/*

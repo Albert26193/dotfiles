@@ -49,6 +49,11 @@ function vsc.load.env() {
 }
 
 function vsc.osc.copy() {
+  if [[ "${ALBERT_EMACS_TASK:-}" == 1 ]]; then
+    printf 'EMACS_COPY\t'
+    cat
+    return
+  fi
   local input
   input=$(cat | tee /dev/tty)
   printf "\033]52;c;$(echo -n "$input" | base64 | tr -d '\n')\a" >&2
@@ -118,6 +123,11 @@ function vsc.open.vscode() {
     echo "Error: file path is required." >&2
     return 1
   }
+
+  if [[ "${ALBERT_EMACS_TASK:-}" == 1 ]]; then
+    printf 'EMACS_OPEN\t%s\n' "$file_path"
+    return
+  fi
 
   local code_cmd
   code_cmd="$(vsc.find.code.cmd)" || return 1
@@ -196,6 +206,11 @@ function vsc.pick.fzf() {
     exclude_pattern="${exclude_pattern%"${exclude_pattern##*[![:space:]]}"}"
     [[ -n "$exclude_pattern" ]] && fd_args+=(--exclude "$exclude_pattern")
   done
+
+  if [[ "${ALBERT_EMACS_TASK:-}" == 1 ]]; then
+    "$fd_cmd" "${fd_args[@]}" . "$root_dir"
+    return
+  fi
 
   local file_path
   file_path=$("$fd_cmd" "${fd_args[@]}" . "$root_dir" 2>/dev/null | fzf --prompt="Pick file > " --scheme=path || true)
@@ -373,8 +388,13 @@ function _vsc.latest.mtime() {
   }
 
   local latest
-  latest=$(find "$search_dir" -type f -name "$pattern" -printf '%T@\t%p\n' 2>/dev/null |
-    sort -nr | head -n 1 | cut -f2-)
+  latest=$(
+    if [[ "$OSTYPE" == darwin* ]]; then
+      find "$search_dir" -type f -name "$pattern" -exec stat -f '%m%t%N' {} +
+    else
+      find "$search_dir" -type f -name "$pattern" -printf '%T@\t%p\n'
+    fi | sort -nr | head -n 1 | cut -f2-
+  )
 
   [[ -z "$latest" ]] && {
     echo "Error: no file matching '$pattern' under: $search_dir" >&2
