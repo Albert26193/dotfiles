@@ -30,5 +30,29 @@
 		"tags": [],
 		"enabled": true,
 		"profile": ""
+	},
+	{
+		"name": "ws-1-duckdb",
+		"rootPath": "vscode-remote://ssh-remote+albert.frp.24.21/home/wangxinyu/data/ws-1-duckdb",
+		"paths": [],
+		"tags": [],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "ws-2-tidb",
+		"rootPath": "vscode-remote://ssh-remote+albert.frp.24.21/home/wangxinyu/data/ws-2-tidb",
+		"paths": [],
+		"tags": [],
+		"enabled": true,
+		"profile": ""
+	},
+	{
+		"name": "ws-3-polardb-x",
+		"rootPath": "vscode-remote://ssh-remote+albert.frp.24.21/home/wangxinyu/data/ws-3-polardb-x",
+		"paths": [],
+		"tags": [],
+		"enabled": true,
+		"profile": ""
 	}
 ]

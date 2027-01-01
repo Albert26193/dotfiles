@@ -64,3 +64,5 @@ add_to_path "~/.local/bin"
 [[ -f "$HOME/.zsh.keybindings" ]] && { source "$HOME/.zsh.keybindings" }
 [[ -f "$HOME/.misc.env" ]] && { source "$HOME/.misc.env" }
 
+
+export PATH="$HOME/.local/bin:$PATH"

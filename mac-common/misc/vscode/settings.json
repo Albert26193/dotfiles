@@ -1,5 +1,4 @@
 {
-  "claudeCode.claudeProcessWrapper": "/Users/albert/.local/bin/clauded",
   "claudeCode.preferredLocation": "panel",
   "claudeCode.useTerminal": false,
   "claudeCode.allowDangerouslySkipPermissions": true,
@@ -106,8 +105,8 @@
   "chatgpt.openOnStartup": false,
   "chatgpt.commentCodeLensEnabled": false,
   "chatgpt.composerEnterBehavior": "enter",
-  // "chatgpt.cliExecutable": "/root/.nvm/versions/node/v22.18.0/bin/tcodex",
-  "chatgpt.cliExecutable": "/root/.local/bin/codex",
+  "chatgpt.cliExecutable": "/root/.local/bin/tcodex",
+  // "chatgpt.cliExecutable": "/root/.local/bin/codex",
   /**********************************/
   /*********** bash-ide ************/
   /**********************************/
@@ -121,6 +120,7 @@
   "bookmarks.navigateThroughAllFiles": false,
   "bookmarks.saveBookmarksInProject": true,
   "bookmarks.sideBar.expanded": true,
+  "bookmarks.experimental.enableNewStickyEngine": true,
   /**********************************/
   /************* C/C++ *************/
   "C_Cpp.autocomplete": "disabled",
@@ -223,7 +223,7 @@
   /***************************************/
   /************* diffEditor **************/
   /***************************************/
-  "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.ignoreTrimWhitespace": true,
   "diffEditor.wordWrap": "on",
   /**********************************/
   /************* editor *************/
@@ -234,7 +234,7 @@
   "editor.aiStats.enabled": true,
   "editor.autoClosingBrackets": "languageDefined",
   "editor.autoIndent": "advanced",
-  "editor.codeLensFontSize": 12,
+  "editor.codeLensFontSize": 11,
   "editor.foldingHighlight": true,
   // "editor.largeFileOptimizations": true,
   "editor.largeFileOptimizations": false,
@@ -261,7 +261,9 @@
   "editor.find.autoFindInSelection": "multiline",
   // "editor.find.findOnType": false,
   // Chinese fonts support 中文测试
-  "editor.fontFamily": "'Iosevka Slab1 Light', 'Iosevka SS15 Light', 'Noto Serif SC', 'ZhuqueFangsong-Regular', 'Alibaba PuHuiTi 3.0'",
+  "editor.fontFamily": "'Aporetic Sans' ,'Iosevka SS04', 'Iosevka SS15 Light', 'Sarasa Mono SC', 'Noto  Serif SC', 'Alibaba PuHuiTi 3.0'",
+  // "editor.fontVariations": "'wdth' 75",
+  // "editor.fontWeight": "700",
   "editor.fontSize": 13,
   "editor.fontLigatures": true,
   "editor.formatOnSave": true,
@@ -292,7 +294,7 @@
   "editor.scrollbar.vertical": "hidden",
   "editor.scrollBeyondLastLine": true,
   "editor.tokenColorCustomizations": {
-    "[*Monokai*]": {
+    "[Monokai*], [One Monokai], [One Monokai Classic]": {
       "textMateRules": [
         {
           "name": "Markdown - 加粗 (Bold)",
@@ -625,8 +627,8 @@
   "files.autoSave": "afterDelay",
   "files.autoSaveDelay": 300,
   "files.exclude": {
-    "**/.DS_Store": false,
-    "**/.git": false,
+    // "**/.DS_Store": false,
+    // "**/.git": false,
     "out": false
   },
   "files.insertFinalNewline": true,
@@ -681,6 +683,7 @@
   "chat.agentSessionsViewLocation": "view",
   "chat.agent.enabled": true,
   "chat.mcp.autostart": "newAndOutdated",
+  "chat.disableAIFeatures": true,
   /**********************************/
   /************ gitlens *************/
   /**********************************/
@@ -800,6 +803,9 @@
   "go.toolsManagement.autoUpdate": true,
   "go.vetOnSave": "off",
   "gopls": {
+    "buildFlags": [
+      "-test=false"
+    ],
     "ui.semanticTokens": true,
     "ui.completion.usePlaceholders": false // 对应 ccls 禁用 snippet
   },
@@ -991,7 +997,9 @@
     "wxywxywang-any70.devcloud.woa.com": "linux",
     "root.21.91.146.49-pod7": "linux",
     "albert.ark.frp": "linux",
-    "wxywxywang-any33.devcloud.woa.com": "linux"
+    "wxywxywang-any33.devcloud.woa.com": "linux",
+    "root.21.91.251.168-tjj8": "linux",
+    "albert.frp.24.21": "linux"
   },
   "remote.SSH.useLocalServer": false,
   "remoteHub.uncommittedChangesOnEntry": "none",
@@ -1032,7 +1040,7 @@
     "LC_ALL": "en_US.UTF-8",
     "LC_CTYPE": "en_US.UTF-8"
   },
-  "terminal.integrated.fontFamily": "Iosevka Slab Light, IosevkaTermSlab Nerd Font, Noto Serif SC",
+  "terminal.integrated.fontFamily": "Sarasa Mono SC, IosevkaTermSlab Nerd Font, Noto Serif SC",
   "terminal.integrated.fontSize": 13,
   "terminal.integrated.fontLigatures.enabled": true,
   "terminal.integrated.macOptionClickForcesSelection": false,
@@ -1056,44 +1064,14 @@
   /**********************************/
   /*********** todo-tree ************/
   /**********************************/
-  "todo-tree.general.tags": [
-    // "BUG",
-    // "FIXME",
-    // "HACK",
-    // "TODO",
-    // "[ ]",
-    // "[x]",
-    "[Marker]"
-  ],
-  // "todo-tree.highlights.customHighlight": {
-  //   "BUG": {
-  //     "background": "#da1111",
-  //     "foreground": "#111111",
-  //     "icon": "bug",
-  //     "iconColour": "#f236ff",
-  //     "rulerColour": "#ffffff"
-  //   },
-  //   "TAGS": {
-  //     "background": "#4aadcd",
-  //     "foreground": "#2a2a2a"
-  //   },
-  //   "[Marker]": {
-  //     "background": "#cb4c16",
-  //     "foreground": "#e6e6e6"
-  //   },
-  //   "TODO": {
-  //     "background": "#a1ff0a",
-  //     "foreground": "#1a1a1a"
-  //   }
-  // },
   "todo-tree.highlights.enabled": true,
   "todo-tree.regex.regex": "(//|#|<!--|;|/\\*|^|^\\s*(-|\\d+.))\\s*($TAGS)",
   /**********************************/
   /********** typescript ************/
   /**********************************/
-  "typescript.suggest.paths": false,
-  "typescript.tsc.autoDetect": "off",
-  "typescript.tsdk": "node_modules/typescript/lib",
+  "ts.suggest.paths": false,
+  "ts.tsc.autoDetect": "off",
+  "ts.tsdk": "node_modules/typescript/lib",
   /**********************************/
   /************** vim ***************/
   /**********************************/
@@ -1120,6 +1098,43 @@
   "vim.highlightedyank.enable": true,
   "vim.hlsearch": true,
   "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": [
+        "<leader>",
+        "a"
+      ],
+      "commands": [
+        "vscode-harpoon.addGlobalEditor"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "e"
+      ],
+      "commands": [
+        "vscode-harpoon.editGlobalEditors"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "p",
+        "e"
+      ],
+      "commands": [
+        "vscode-harpoon.editorQuickPick"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "1"
+      ],
+      "commands": [
+        "vscode-harpoon.gotoEditor1"
+      ]
+    },
     // {
     //   "before": [
     //     "#"
@@ -2619,7 +2634,7 @@
   "window.density.editorTabHeight": "compact",
   "window.dialogStyle": "native",
   "window.density.layout": "compact",
-  "window.zoomLevel": 0.7,
+  "window.zoomLevel": 1,
   /**********************************/
   /********** work benach ***********/
   /**********************************/
@@ -2756,7 +2771,8 @@
       // "editorBracketHighlight.foreground4": "#b430af",
       // "editorBracketHighlight.foreground5": "#da7e50",
       // "editorBracketHighlight.foreground6": "#f86effca",
-      "editorCodeLens.foreground": "#AB9DF2",
+      "editorCodeLens.foreground": "#fdfdfdcc",
+      // "editorCodeLens.background": "#010101",
     }
   },
   "workbench.editor.closeEmptyGroups": true,
@@ -2776,11 +2792,11 @@
   "workbench.startupEditor": "none",
   "workbench.navigationControl.enabled": false,
   "workbench.preferredDarkColorTheme": "One Monokai",
-  "workbench.colorTheme": "One Monokai",
   "workbench.externalBrowser": "chrome",
   "workbench.activityBar.compact": true,
   "workbench.editor.tabActionReserveSpace": false,
-  "workbench.experimental.modernUIEditorTabStyle": "connected",
+  "workbench.panel.showLabels": false,
+  "workbench.fontAliasing": "antialiased",
   /**********************************/
   /********* search editor **********/
   /**********************************/
@@ -2838,7 +2854,12 @@
     "claudeWithCode": "@{filename}:{lineNumber}-{lineNumberEnd}\n```{lang}\n{text}\n```"
   },
   "diffEditor.renderSideBySide": true,
-  "diffEditor.hideUnchangedRegions.enabled": true,
   "comments.openView": "never",
   "codemap.expandCommentOnFocus": false,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "claudeCode.claudeProcessWrapper": "/Users/albert/.local/bin/clauded",
+  "pendant.sidebarSessionsOnly": true,
+  "pendant.sessionRailPosition": "right",
+  "pendant.chatWidth": "standard",
+  "workbench.colorTheme": "Albert Gruber",
 }
